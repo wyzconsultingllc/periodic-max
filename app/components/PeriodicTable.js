@@ -42,7 +42,7 @@ function Legend() {
   );
 }
 
-export default function PeriodicTable({ onElementClick, activeElement }) {
+export default function PeriodicTable({ onElementClick, activeElement, results = {} }) {
   return (
     <div>
       <div className={styles.wrapper}>
@@ -53,11 +53,20 @@ export default function PeriodicTable({ onElementClick, activeElement }) {
           {elements.map((el) => {
             const isActive = activeElement?.number === el.number;
             const color = CATEGORY_COLORS[el.category];
+            const result = results[el.number]; // 'correct' | 'wrong' | undefined
+            const resultClass = result === 'correct' ? styles.resultCorrect
+                              : result === 'wrong'   ? styles.resultWrong
+                              : '';
             return (
               <div
                 key={el.number}
                 title={`${el.number} – ${el.name} (${el.symbol})`}
-                className={`${styles.cell} ${isActive ? styles.active : ''}`}
+                className={[
+                  styles.cell,
+                  isActive ? styles.active : '',
+                  resultClass,
+                  result ? styles.answered : '',
+                ].join(' ')}
                 style={{
                   gridRow: el.row,
                   gridColumn: el.col,
@@ -66,6 +75,9 @@ export default function PeriodicTable({ onElementClick, activeElement }) {
                 }}
                 onClick={() => onElementClick(el)}
               >
+                {result && (
+                  <div className={`${styles.resultOverlay} ${result === 'correct' ? styles.overlayCorrect : styles.overlayWrong}`} />
+                )}
                 <span className={styles.cellNum}>{el.number}</span>
               </div>
             );
