@@ -1,0 +1,205 @@
+.panel {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 520px;
+  margin: 0 auto;
+  width: 100%;
+  transition: border-color 0.3s ease;
+}
+
+/* Score row */
+.scoreRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.score {
+  font-size: 0.85rem;
+  color: #aaa;
+  flex: 1;
+}
+
+.scoreNum {
+  color: #ffd43b;
+  font-weight: 900;
+}
+
+.streak {
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: #ffd43b;
+  background: rgba(255, 212, 59, 0.15);
+  border: 1px solid rgba(255, 212, 59, 0.4);
+  border-radius: 20px;
+  padding: 2px 10px;
+  animation: streakPop 0.4s ease;
+}
+
+@keyframes streakPop {
+  0%   { transform: scale(0.8); opacity: 0; }
+  60%  { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.levelBadge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 20px;
+  padding: 2px 10px;
+}
+
+/* Category tag */
+.categoryTag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 20px;
+  padding: 3px 10px;
+  text-transform: capitalize;
+  letter-spacing: 0.5px;
+  align-self: flex-start;
+}
+
+/* Clue */
+.clue {
+  text-align: center;
+}
+
+.atomicLabel {
+  font-size: 0.7rem;
+  color: #888;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.atomicNumber {
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.elementName {
+  font-size: 1.4rem;
+  color: #ffd43b;
+  margin-top: 6px;
+  font-weight: 900;
+}
+
+.prompt {
+  font-size: 0.9rem;
+  color: #ccc;
+  text-align: center;
+}
+
+/* Input */
+.inputRow {
+  display: flex;
+  gap: 10px;
+}
+
+.input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 1.3rem;
+  font-family: var(--font-nunito), Arial, sans-serif;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 3px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.input:focus {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.input:disabled {
+  opacity: 0.5;
+}
+
+/* Shake on wrong */
+.shake {
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-8px); }
+  40%       { transform: translateX(8px); }
+  60%       { transform: translateX(-6px); }
+  80%       { transform: translateX(6px); }
+}
+
+/* Buttons */
+.btn {
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  font-size: 1rem;
+  font-weight: 900;
+  font-family: var(--font-nunito), Arial, sans-serif;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+.btn:hover {
+  opacity: 0.85;
+  transform: scale(1.04);
+}
+
+.btnSubmit {
+  background: #5c9ded;
+  color: #fff;
+}
+
+.btnNext {
+  background: #69db7c;
+  color: #0a2e14;
+  width: 100%;
+  padding: 13px;
+  font-size: 1.05rem;
+}
+
+/* Feedback */
+.feedback {
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+
+.correct {
+  background: rgba(105, 219, 124, 0.18);
+  color: #69db7c;
+  border: 1px solid #69db7c;
+}
+
+.wrong {
+  background: rgba(255, 107, 107, 0.18);
+  color: #ff6b6b;
+  border: 1px solid #ff6b6b;
+}
+
+/* Pop animation for correct */
+.pop {
+  animation: pop 0.45s ease;
+}
+
+@keyframes pop {
+  0%   { transform: scale(0.85); opacity: 0; }
+  55%  { transform: scale(1.07); }
+  100% { transform: scale(1); opacity: 1; }
+}

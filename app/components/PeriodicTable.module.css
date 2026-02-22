@@ -1,0 +1,112 @@
+.wrapper {
+  width: 100%;
+  overflow-x: auto;
+  padding: 8px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(18, 1fr);
+  grid-template-rows: repeat(7, 1fr) 0.35fr repeat(2, 1fr);
+  gap: 3px;
+  min-width: 680px;
+  width: 100%;
+}
+
+.cell {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 2px;
+  overflow: hidden;
+}
+
+.cell:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 12px 2px rgba(255, 255, 255, 0.5);
+  z-index: 10;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.cellNum {
+  font-size: clamp(4px, 0.75vw, 9px);
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.45);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.active {
+  border: 2px solid #fff !important;
+  animation: pulse 1.1s ease-in-out infinite;
+  z-index: 5;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.4),
+                0 0 12px 4px var(--glow, white);
+  }
+  50% {
+    box-shadow: 0 0 20px 6px rgba(255, 255, 255, 0.8),
+                0 0 30px 12px var(--glow, white);
+  }
+}
+
+.placeholder {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px dashed rgba(255, 255, 255, 0.22) !important;
+  cursor: default;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 6px;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.5px;
+}
+
+.placeholder:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.gap {
+  grid-row: 8;
+  grid-column: 1 / -1;
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  justify-content: center;
+  margin-top: 10px;
+  padding: 0 4px;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legendSwatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.legendLabel {
+  font-size: 0.7rem;
+  color: #aaa;
+  white-space: nowrap;
+}
